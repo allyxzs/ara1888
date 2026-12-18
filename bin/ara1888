@@ -1,0 +1,9 @@
+#!/bin/sh
+# ARA 1888 Tipping and Etiquette Guide — launcher; builds with the local Go toolchain.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BIN="$ROOT/bin/.ara1888-bin"
+if [ ! -x "$BIN" ] || [ -n "$(find "$ROOT" -maxdepth 1 -name '*.go' -newer "$BIN" -print -quit)" ]; then
+  (cd "$ROOT" && go build -o "$BIN" .)
+fi
+exec "$BIN" "$@"
